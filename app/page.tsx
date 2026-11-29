@@ -40,7 +40,7 @@ export default async function HomePage() {
 
       <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
         <div className="max-w-2xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-emerald-400">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#C6FF00]">
             Achei Minha Photo
           </p>
           <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
@@ -72,21 +72,21 @@ export default async function HomePage() {
                 <Link
                   key={event.id}
                   href={`/e/${event.slug}`}
-                  className="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition hover:border-emerald-400/40 hover:bg-white/[0.07]"
+                  className="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition hover:border-[#C6FF00]/40 hover:bg-white/[0.07]"
                 >
-                  <p className="text-sm text-emerald-400">
+                  <p className="text-sm text-[#C6FF00]">
                     {new Date(event.date + 'T00:00:00').toLocaleDateString(
                       'pt-BR',
                       { day: '2-digit', month: '2-digit', year: 'numeric' }
                     )}
                   </p>
-                  <h3 className="mt-2 text-xl font-semibold group-hover:text-emerald-300">
+                  <h3 className="mt-2 text-xl font-semibold group-hover:text-[#C6FF00]">
                     {event.title}
                   </h3>
                   {event.location && (
                     <p className="mt-2 text-sm text-white/55">{event.location}</p>
                   )}
-                  <span className="mt-6 inline-flex rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-black">
+                  <span className="mt-6 inline-flex rounded-lg bg-[#C6FF00] px-4 py-2 text-sm font-semibold text-black">
                     Ver galeria
                   </span>
                 </Link>
