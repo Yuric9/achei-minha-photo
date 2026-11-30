@@ -58,7 +58,7 @@ Você precisa de Node.js 18 ou mais novo, uma conta no Supabase, uma na Cloudfla
    ```json
    [
      {
-       "AllowedOrigins": ["http://localhost:3000", "https://seu-site.vercel.app"],
+       "AllowedOrigins": ["http://localhost:3000", "https://acheiminhaphoto.vercel.app"],
        "AllowedMethods": ["PUT", "GET"],
        "AllowedHeaders": ["content-type"],
        "MaxAgeSeconds": 3600

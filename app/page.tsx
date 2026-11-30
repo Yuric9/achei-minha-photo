@@ -1,103 +1,82 @@
-import Image from 'next/image'
-import Link from 'next/link'
+import Logo from '@/components/Logo'
+import BibCard from '@/components/BibCard'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 
 // Sem isso o Next gera a home uma vez no build e eventos novos não aparecem.
 export const dynamic = 'force-dynamic'
+
+const PASSOS = [
+  { titulo: 'Ache a prova', texto: 'Abra o evento e marque as fotos em que você aparece.' },
+  { titulo: 'Pague por PIX', texto: 'Sem cadastro. O QR Code aparece na hora.' },
+  { titulo: 'Baixe em alta', texto: 'As fotos originais, sem marca d’água, liberam assim que o PIX cai.' }
+]
 
 export default async function HomePage() {
   const { data: events, error } = await supabaseAdmin
     .from('events')
     .select('id, slug, title, date, location')
     .eq('is_active', true)
-    .order('date', { ascending: true })
+    .order('date', { ascending: false })
 
   return (
-    <main className="min-h-screen bg-[#0A0A0A]">
-      <header className="border-b border-white/10">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <Link href="/" className="flex items-center gap-3">
-            <Image
-              src="/logo-simbolo.png"
-              alt=""
-              width={44}
-              height={44}
-              className="h-11 w-11 object-contain"
-              priority
-            />
-            <span className="text-lg font-black leading-tight tracking-tight">
-              Achei Minha <span className="text-[#C6FF00]">Photo</span>
-            </span>
-          </Link>
-          <Link
-            href="/admin"
-            className="rounded-lg border border-white/15 px-4 py-2 text-sm text-white/80 transition hover:bg-white/10"
-          >
-            Admin
-          </Link>
-        </div>
+    <main>
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+        <Logo />
       </header>
 
-      <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
-        <div className="max-w-2xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-emerald-400">
-            Achei Minha Photo
-          </p>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-            Encontre suas fotos do evento.
-          </h1>
-          <p className="mt-5 text-lg leading-8 text-white/65">
-            Escolha o evento, encontre suas fotos e compre seus registros
-            esportivos em poucos passos.
-          </p>
-        </div>
-
-        <div className="mt-12">
-          <h2 className="text-xl font-semibold">Eventos disponíveis</h2>
-
-          {error ? (
-            <div className="mt-5 rounded-xl border border-red-400/20 bg-red-400/10 p-5 text-red-200">
-              <p>Não foi possível carregar os eventos agora.</p>
-              {process.env.NODE_ENV !== 'production' && (
-                <pre className="mt-3 whitespace-pre-wrap text-xs text-red-300">{error.message}</pre>
-              )}
-            </div>
-          ) : !events?.length ? (
-            <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-8 text-white/60">
-              Nenhum evento disponível no momento.
-            </div>
-          ) : (
-            <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {events.map((event) => (
-                <Link
-                  key={event.id}
-                  href={`/e/${event.slug}`}
-                  className="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition hover:border-emerald-400/40 hover:bg-white/[0.07]"
-                >
-                  <p className="text-sm text-emerald-400">
-                    {new Date(event.date + 'T00:00:00').toLocaleDateString(
-                      'pt-BR',
-                      { day: '2-digit', month: '2-digit', year: 'numeric' }
-                    )}
-                  </p>
-                  <h3 className="mt-2 text-xl font-semibold group-hover:text-emerald-300">
-                    {event.title}
-                  </h3>
-                  {event.location && (
-                    <p className="mt-2 text-sm text-white/55">{event.location}</p>
-                  )}
-                  <span className="mt-6 inline-flex rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-black">
-                    Ver galeria
-                  </span>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
+      <section className="mx-auto max-w-6xl px-5 pb-14 pt-8 sm:px-8 sm:pb-20 sm:pt-14">
+        <h1 className="max-w-3xl font-display text-[3.25rem] font-extrabold leading-[0.92] tracking-tight sm:text-8xl">
+          Cruzou a linha? Suas fotos estão aqui.
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-nevoa">
+          Escolha a prova, marque as fotos em que você aparece e pague por PIX. O download sai na hora.
+        </p>
       </section>
 
-      <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-white/40">
-        © {new Date().getFullYear()} Achei Minha Photo
+      <section aria-labelledby="eventos" className="mx-auto max-w-6xl px-5 sm:px-8">
+        <h2 id="eventos" className="font-display text-3xl font-bold">Provas com fotos</h2>
+
+        {error ? (
+          <div className="panel mt-6 p-6">
+            <p className="font-medium">Não foi possível carregar as provas agora.</p>
+            <p className="mt-1 text-sm text-nevoa">Atualize a página em alguns segundos.</p>
+            {process.env.NODE_ENV !== 'production' && (
+              <pre className="mt-3 whitespace-pre-wrap text-xs text-alerta">{error.message}</pre>
+            )}
+          </div>
+        ) : !events?.length ? (
+          <div className="panel mt-6 p-8">
+            <p className="font-display text-2xl font-bold">Nenhuma prova aberta agora</p>
+            <p className="mt-2 max-w-md text-nevoa">
+              Assim que o fotógrafo publicar as fotos da sua prova, ela aparece aqui.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {events.map(event => (
+              <BibCard key={event.id} slug={event.slug} title={event.title} date={event.date} location={event.location} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section aria-labelledby="como-funciona" className="mx-auto mt-20 max-w-6xl px-5 sm:px-8">
+        <h2 id="como-funciona" className="font-display text-3xl font-bold">Como funciona</h2>
+        <ol className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-faixa bg-faixa sm:grid-cols-3">
+          {PASSOS.map((passo, i) => (
+            <li key={passo.titulo} className="bg-asfalto p-6">
+              <span className="font-display text-4xl font-extrabold text-limao tabular-nums">{i + 1}</span>
+              <h3 className="mt-2 font-display text-xl font-bold">{passo.titulo}</h3>
+              <p className="mt-1 text-nevoa">{passo.texto}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <footer className="mx-auto mt-20 flex max-w-6xl flex-col gap-4 border-t border-faixa px-5 py-8 text-sm text-nevoa sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <Logo compact />
+        <p>© {new Date().getFullYear()} Achei Minha Photo. Fotos protegidas até o pagamento.</p>
+        <a href="/admin" className="hover:text-giz">Área do fotógrafo</a>
       </footer>
     </main>
   )
