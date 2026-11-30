@@ -1,3 +1,54 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation; /* sem atraso de 300 ms no toque */
+  }
+  h1, h2, h3 {
+    text-wrap: balance; /* evita uma palavra sozinha na última linha */
+  }
+  body {
+    @apply bg-asfalto text-giz font-sans antialiased;
+  }
+  /* foco visível para quem navega pelo teclado */
+  :focus-visible {
+    outline: 2px solid #C6FF00;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-limao px-6 py-3 font-display text-lg font-bold tracking-wide text-asfalto transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-faixa px-5 py-2.5 text-sm font-medium text-giz transition-colors hover:border-nevoa disabled:opacity-50;
+  }
+  .field {
+    @apply w-full rounded-xl border border-faixa bg-pista px-4 py-3 text-base text-giz placeholder:text-nevoa/60 transition-colors focus:border-limao focus:outline-none;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-giz;
+  }
+  .panel {
+    @apply rounded-2xl border border-faixa bg-pista;
+  }
+}
+
+/* galerias com milhares de fotos: o navegador pula o que está fora da tela */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
