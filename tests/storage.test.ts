@@ -7,7 +7,20 @@ beforeEach(() => {
 })
 
 describe('links assinados do storage (R2)', async () => {
-  const { presignUpload, presignDownload, BUCKET_ORIGINAIS } = await import('@/lib/storage')
+  const { presignUpload, presignDownload, presignPreview, BUCKET_ORIGINAIS, BUCKET_PROVAS } = await import('@/lib/storage')
+
+  it('link da prévia é do bucket de PRÉVIAS (nunca o de originais)', async () => {
+    const url = new URL(await presignPreview('evento/abc-preview.jpg'))
+    expect(url.pathname).toBe(`/${BUCKET_PROVAS}/evento/abc-preview.jpg`)
+    expect(url.pathname).not.toContain(BUCKET_ORIGINAIS)
+    expect(url.searchParams.get('X-Amz-Expires')).toBe('43200')
+  })
+
+  it('link da prévia é estável dentro da janela (o navegador reaproveita do cache)', async () => {
+    const a = await presignPreview('evento/x-preview.jpg')
+    const b = await presignPreview('evento/x-preview.jpg')
+    expect(a).toBe(b)
+  })
 
   it('link de upload aponta para o bucket e arquivo certos e é assinado', async () => {
     const url = new URL(await presignUpload('acheiminhaphoto-provas', 'evento/abc-preview.jpg', 'image/jpeg'))

@@ -2,7 +2,6 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { calcTotal } from '@/lib/pricing'
-import { previewUrl } from '@/lib/media'
 import { formatBRL } from '@/lib/format'
 
 type Event = {
@@ -14,7 +13,7 @@ type Event = {
   price_pack: number | string
   pack_min_qty: number
 }
-type Photo = { id: string; preview_path: string; filename: string }
+type Photo = { id: string; url: string; filename: string }
 
 function dataPorExtenso(date: string) {
   return new Date(date + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -86,7 +85,7 @@ export default function GalleryClient({ event, photos }: { event: Event; photos:
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={previewUrl(p.preview_path)}
+                    src={p.url}
                     alt=""
                     width={600}
                     height={800}

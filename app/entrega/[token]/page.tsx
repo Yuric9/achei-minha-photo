@@ -4,8 +4,7 @@ import Logo from '@/components/Logo'
 import PixPayment from '@/components/PixPayment'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { isPixSimulado } from '@/lib/payments'
-import { presignDownload } from '@/lib/storage'
-import { previewUrl } from '@/lib/media'
+import { presignDownload, presignPreview } from '@/lib/storage'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Suas fotos', robots: { index: false } }
@@ -58,7 +57,7 @@ export default async function DeliveryPage({ params }: { params: { token: string
   const fotos = await Promise.all(items.map(async (item: any) => ({
     id: item.photos.id,
     filename: item.photos.filename,
-    preview: previewUrl(item.photos.preview_path),
+    preview: await presignPreview(item.photos.preview_path),
     url: await presignDownload(item.photos.original_path, item.photos.filename)
   })))
   const primeiroNome = String(order.customer_name).split(' ')[0]
