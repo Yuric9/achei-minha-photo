@@ -2,6 +2,7 @@ import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { supabase } from '@/lib/supabase'
+import { presignPreview } from '@/lib/storage'
 import GalleryClient from './gallery-client'
 
 export const dynamic = 'force-dynamic'
@@ -34,5 +35,10 @@ export default async function EventPage({ params }: { params: { slug: string } }
     .eq('is_available', true)
     .order('created_at', { ascending: true })
 
-  return <GalleryClient event={event} photos={photos || []} />
+  // links assinados das prévias (sem depender do endereço público r2.dev)
+  const comLinks = await Promise.all(
+    (photos || []).map(async p => ({ id: p.id, filename: p.filename, url: await presignPreview(p.preview_path) }))
+  )
+
+  return <GalleryClient event={event} photos={comLinks} />
 }

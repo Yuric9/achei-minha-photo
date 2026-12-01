@@ -53,7 +53,7 @@ Você precisa de Node.js 18 ou mais novo, uma conta no Supabase, uma na Cloudfla
 ### Fotos no Cloudflare R2
 
 1. No painel da Cloudflare, abra **R2** e crie dois buckets: `acheiminhaphoto-originais` e `acheiminhaphoto-provas`.
-2. Em `acheiminhaphoto-provas` > **Settings** > **Public access**, ative o domínio público (`r2.dev`) ou ligue um domínio seu. Coloque esse endereço em `NEXT_PUBLIC_PREVIEWS_BASE_URL`. **Nunca** ative o acesso público no `acheiminhaphoto-originais`.
+2. **Não** é preciso ativar acesso público em nenhum bucket: o site gera links assinados (temporários) tanto para as prévias quanto para as originais. O endereço `r2.dev` tem limite de acessos e não é recomendado para produção.
 3. Nos **dois** buckets, em **Settings** > **CORS policy**, cole a regra abaixo (troque pelo endereço do seu site). Sem ela, o navegador não consegue enviar as fotos:
    ```json
    [
@@ -100,7 +100,7 @@ O `TXID_DO_PEDIDO` é o id do pedido sem os hífens (coluna `pix_txid` da tabela
 npm test
 ```
 
-Os testes ficam em `tests/` e cobrem o cálculo de preço, os links assinados das fotos, a confirmação do pagamento e a segurança do webhook. Eles não usam o Supabase, o R2 nem a EFI de verdade, então rodam sem nenhuma chave configurada. No GitHub, rodam sozinhos a cada push (aba **Actions**).
+Os testes ficam em `tests/` e cobrem o cálculo de preço, os links assinados das fotos (upload, prévia e download), a confirmação do pagamento e a segurança do webhook. Eles não usam o Supabase, o R2 nem a EFI de verdade, então rodam sem nenhuma chave configurada. No GitHub, rodam sozinhos a cada push (aba **Actions**).
 
 Nunca envie o arquivo `.env.local` nem os certificados da EFI Pay para o GitHub.
 

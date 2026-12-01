@@ -41,6 +41,20 @@ export function presignUpload(bucket: string, key: string, contentType: string, 
   })
 }
 
+// Link assinado para exibir uma PRÉVIA (com marca d'água) na galeria.
+// Usamos link assinado em vez do endereço público r2.dev porque o r2.dev tem limite
+// de acessos e a Cloudflare não recomenda para produção.
+// A assinatura usa uma "janela" fixa de 6 horas: dentro dela o link é sempre o mesmo,
+// então o navegador reaproveita a imagem do cache em vez de baixar de novo.
+const JANELA_MS = 6 * 60 * 60 * 1000
+export function presignPreview(key: string) {
+  const inicioDaJanela = new Date(Math.floor(Date.now() / JANELA_MS) * JANELA_MS)
+  return getSignedUrl(s3(), new GetObjectCommand({ Bucket: BUCKET_PROVAS, Key: key }), {
+    expiresIn: 12 * 60 * 60, // vale 12 h a partir do início da janela: sempre pelo menos 6 h de folga
+    signingDate: inicioDaJanela
+  })
+}
+
 // Link temporário para baixar uma foto original (bucket privado).
 // "attachment" faz o navegador baixar o arquivo em vez de só abrir.
 export function presignDownload(key: string, filename: string, expiresInSeconds = 60 * 60) {
